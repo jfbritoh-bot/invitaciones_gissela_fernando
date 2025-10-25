@@ -1,0 +1,208 @@
+/* Reset y Body */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff5e6 0%, #e6d5b8 100%);
+    font-family: 'Great Vibes', cursive;
+    overflow-y: auto;
+    position: relative;
+    color: #4a3c31;
+}
+
+/* Invitación Principal */
+.invitation {
+    min-height: 100vh;
+    background-image: url("../imagenes/fondo_invitacion.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 40px;
+    border: 2px solid #d4a373;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    margin: 20px auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Logo y Foto */
+.rings-logo {
+    width: 300px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    animation: pulse 2s infinite;
+}
+.photo-frame {
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+    border: 3px solid #d4a373;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    padding: 5px;
+}
+
+.photo-frame:hover { 
+    transform: scale(1.02); 
+}
+
+.photo-frame img { 
+    width: 100%; 
+    height: auto; 
+    display: block; 
+}
+
+/* Textos y Animaciones */
+.names { font-size: 2em; color: #4a3c31; margin: 10px 0; animation: fadeInUp 1s ease-out 0.5s both; }
+.invitation h1 { font-size: 3.5em; color: #4a3c31; margin: 10px 0; animation: fadeInUp 1s ease-out 0.2s both; }
+.invitation h2 { font-size: 2em; color: #4a3c31; margin: 10px 0; animation: fadeInUp 1s ease-out 1s both; }
+.invitation p { font-size: 1.2em; color: #4a3c31; margin: 15px 0; font-family: 'Roboto', sans-serif; animation: fadeInUp 1s ease-out 1.5s both; }
+.date-highlight { font-size: 2.5em; color: #d4a373; margin: 10px 0; animation: fadeInUp 1s ease-out 0.8s both; }
+
+/* Secciones Comunes */
+.music-player { margin: 20px 0; animation: fadeInUp 1s ease-out 2s both; }
+.section { margin: 30px 0; font-family: 'Roboto', sans-serif; animation: fadeInUp 1s ease-out both; }
+.section h2 { color: #4a3c31; }
+.church-icon, .dress-icon { width: 100px; height: 100px; margin: 10px auto; fill: #d4a373; }
+.location { font-size: 2em; color: #4a3c31; margin: 10px 0; }
+.address { font-size: 0.9em; color: #4a3c31; margin: 5px 0; }
+.time { font-size: 1.5em; color: #4a3c31; margin: 10px 0; }
+.agenda ul { list-style: none; padding: 0; font-size: 1.2em; color: #4a3c31; }
+.agenda li { margin: 10px 0; padding: 5px; border-left: 3px solid #d4a373; background: rgba(212, 163, 115, 0.1); }
+
+/* Botones y Enlaces */
+.btn { 
+    display: inline-block; padding: 10px 20px; margin: 5px; background: #d4a373; color: white; 
+    text-decoration: none; border-radius: 5px; font-family: 'Roboto', sans-serif; 
+    transition: all 0.3s ease; cursor: pointer; border: none; 
+}
+.btn:hover { background: #8b6f47; transform: translateY(-2px); }
+.btn-secondary { background: #d3d3d3; color: #4a3c31; }
+.btn-secondary:hover { background: #b0b0b0; }
+
+/* Formulario RSVP */
+.rsvp-form input, .rsvp-form select, .rsvp-form textarea {
+    padding: 10px; margin: 5px; border: 1px solid #d4a373; border-radius: 5px; 
+    font-size: 1em; width: 100%; max-width: 300px; font-family: 'Roboto', sans-serif;
+}
+.rsvp-form textarea { height: 100px; resize: vertical; }
+
+/* Modal */
+.modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center; 
+    z-index: 1000;
+}
+.modal-content {
+    background: #fff5e6; padding: 20px; border-radius: 10px; text-align: center; 
+    max-width: 400px; width: 90%; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); 
+    animation: fadeInUp 0.3s ease-out;
+}
+.modal-content button { margin-top: 10px; }
+
+/* Contenedor para tsParticles (fondo de pétalos) */
+#petals {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    pointer-events: none; z-index: -1;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Media Queries */
+@media (max-width: 600px) {
+    .invitation { padding: 20px; }
+    .invitation h1 { font-size: 2.5em; }
+    .names, .date-highlight { font-size: 1.5em; }
+    .invitation p { font-size: 1em; }
+    .photo-frame { max-width: 300px; }
+    .rsvp-form input, .rsvp-form select, .rsvp-form textarea { max-width: 100%; }
+}
+
+
+/* Agrega este CSS al <style> de tu HTML */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 400px;
+    margin: 0 auto;
+    position: relative;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #d4a373;
+    transform: translateX(-50%);
+}
+.timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    padding: 10px 0;
+}
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+.icon {
+    width: 60px;
+    height: 60px;
+    background: #fff5e6;
+    border: 2px solid #d4a373;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    z-index: 1;
+    flex-shrink: 0;
+}
+.content {
+    background: rgba(255, 245, 230, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    width: 60%;
+    text-align: center;
+}
+.content h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2em;
+    color: #4a3c31;
+}
+.content p {
+    margin: 0;
+    font-size: 1em;
+    color: #d4a373;
+    font-weight: bold;
+}
+@media (max-width: 600px) {
+    .timeline::before { left: 30px; }
+    .timeline-item, .timeline-item:nth-child(even) { flex-direction: row; }
+    .timeline-item { padding-left: 60px; }
+    .icon { position: absolute; left: 0; }
+    .content { width: calc(100% - 80px); }
+}

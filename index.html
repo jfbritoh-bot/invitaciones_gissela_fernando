@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!-- ==================== METADATOS BÁSICOS ==================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boda Gissela & Fernando</title>
+  <link rel="icon" href="imagenes/corazon.ico" type="image/x-icon" />
+
+  <!-- ==================== LIBRERÍAS EXTERNAS ==================== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+  <link href="css/sakura.min.css" rel="stylesheet">
+
+  <!-- ==================== ESTILOS GLOBALES (CSS AGRUPADO) ==================== -->
+  <style>
+    /* ===== BASE ===== */
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+    #invitacion {
+      width: 100%;
+      max-width: 40rem;
+      min-height: 100%;
+      margin: 0 auto;
+      background-image: url('imagenes/fondo.webp');
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+      display: grid;
+      grid-auto-rows: max-content;
+      justify-items: center;
+      align-items: start;
+      font-family: "Cormorant Garamond", "Lora", serif;
+      color: #754c24;
+      row-gap: 2rem;
+      position: relative;
+      z-index: 1;
+      padding-bottom: 5rem;
+    }
+
+    /* ===== BLOQUES ===== */
+    .contenido {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .fondo-liso {
+      background-color: #f0f0f0;
+      border-top: 1px solid #d4a37330;
+      border-bottom: 1px solid #d4a37330;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+
+    /* ===== EFECTO FLORES ===== */
+    #petals {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ===== ANIMACIONES ===== */
+    @keyframes spinDisk {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spin {
+      animation: spinDisk 4s linear infinite;
+    }
+
+    @keyframes riseUp {
+      0% {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-riseUp {
+      animation: riseUp 1.2s ease-out forwards;
+    }
+
+    /* ===== DIVISORES AGENDA ===== */
+    .divider-line {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 32px;
+      height: 2px;
+      background-color: #d4a373;
+    }
+
+    /* ===== FORMULARIO CONFIRMACIÓN ===== */
+    #confirmacion input,
+    #confirmacion select,
+    #confirmacion textarea {
+      font-size: 0.95rem !important;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      #customAudioPlayer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      #customAudioPlayer .sm\:ml-6 {
+        margin-left: 0 !important;
+      }
+    }
+  </style>
+</head>
+
+<!-- ==================== CUERPO PRINCIPAL ==================== -->
+
+<body class="relative flex flex-col items-center w-full min-h-screen overflow-x-hidden">
+  <!-- 🌸 EFECTO DE PÉTALOS -->
+  <div id="petals"></div>
+
+  <!-- 💌 INVITACIÓN -->
+  <div id="invitacion">
+    <div class="contenido w-full min-h-screen px-5 sm:px-10 py-10 text-center relative z-10 space-y-10">
+
+      <!-- 🕊️ ENCABEZADO -->
+      <header class="relative flex justify-center items-center">
+        <img src="imagenes/marco-left.png" class="absolute left-[-32px] top-[-25px] w-[200px] sm:w-[250px] md:w-[300px] opacity-90" alt="Marco izquierdo">
+        <img src="imagenes/logos_emblema.png" class="w-[165px] sm:w-[220px] mx-auto z-10 mt-[35px] animate-riseUp" alt="Emblema boda">
+        <img src="imagenes/marco-right.png" class="absolute right-[-32px] top-[-25px] w-[200px] sm:w-[250px] md:w-[300px] opacity-90" alt="Marco derecho">
+      </header>
+
+      <!-- 💑 FOTO -->
+      <section>
+        <div class="relative mx-auto -mt-5 w-[78%] sm:w-[62%] md:w-[48%] z-20 animate-riseUp">
+          <div class="bg-white p-[6px] rounded-b-none rounded-t-[9rem] border border-[#d4a373] overflow-hidden shadow-md">
+            <img src="imagenes/foto-novios.jpg" alt="Foto de los novios" class="w-full h-auto object-cover rounded-b-none rounded-t-[9rem]">
+          </div>
+        </div>
+      </section>
+
+      <!-- 💬 TEXTO PRINCIPAL -->
+      <section class="mx-auto w-full max-w-screen-sm px-4 mt-8 text-center overflow-hidden break-words">
+        <p class="font-['Tangerine'] font-bold text-[clamp(50px,13.5vw,78px)] leading-none text-[#d4a373]">
+          Nos&nbsp;Casamos
+        </p>
+        <div class="mt-6 leading-tight">
+          <p class="font-['Great_Vibes'] text-[clamp(42px,12vw,50px)] text-[#694223]">Gissela Amador</p>
+          <p class="font-['Great_Vibes'] text-[clamp(28px,8vw,40px)] text-[#694223]">&amp;</p>
+          <p class="font-['Great_Vibes'] text-[clamp(42px,12vw,50px)] text-[#694223]">Fernando Brito</p>
+        </div>
+        <p class="text-xl sm:text-2xl mt-3 text-[#5c4b3b] leading-snug">
+          Nos complace invitarles a celebrar nuestra boda
+        </p>
+      </section>
+
+      <!-- 🎵 REPRODUCTOR -->
+      <section class="mt-10 w-full flex justify-center px-4">
+        <div id="customAudioPlayer" class="relative w-full max-w-lg bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col sm:flex-row items-center p-5 border border-[#d4a373]/40">
+          <div class="relative w-28 h-28 rounded-full overflow-hidden flex-shrink-0 border-4 border-[#d4a373] shadow-md bg-[#fffaf5]">
+            <img id="albumImage" src="imagenes/foto-manos.jpg" alt="Foto de las manos" class="w-full h-full object-cover rounded-full">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-5 h-5 rounded-full bg-[#b98c58] border-2 border-white"></div>
+            </div>
+          </div>
+
+          <div class="flex-1 ml-0 sm:ml-6 mt-4 sm:mt-0 text-center sm:text-left">
+            <h4 class="text-[#4a3c31] font-['Cormorant_Garamond'] text-lg font-semibold">Por siempre</h4>
+            <p class="text-[#7c6c5f] font-light text-sm mb-3">Gissela & Fernando</p>
+            <div class="w-full h-1 bg-[#d4a373]/30 rounded-full overflow-hidden">
+              <div id="progress" class="h-full bg-[#d4a373] w-0 transition-all duration-300"></div>
+            </div>
+            <div class="flex justify-between text-xs text-[#7c6c5f] mt-1 font-light">
+              <span id="currentTime">00:00</span>
+              <span id="duration">00:00</span>
+            </div>
+          </div>
+
+          <div class="mt-4 sm:mt-0 sm:ml-4 flex items-center space-x-4 text-[#d4a373]">
+            <button id="prevBtn" class="text-xl hover:scale-110 transition-transform" title="Anterior">⏮</button>
+            <button id="playBtn" class="w-12 h-12 flex items-center justify-center rounded-full border-2 border-[#d4a373] bg-[#fffaf5] text-[#d4a373] hover:bg-[#d4a373] hover:text-white transition-colors duration-300 shadow-md" title="Reproducir / Pausar">
+              <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-7 h-7">
+                <path fill-rule="evenodd" d="M4.5 3.75a.75.75 0 0 1 1.125-.65l14.25 8.25a.75.75 0 0 1 0 1.3l-14.25 8.25A.75.75 0 0 1 4.5 20.25V3.75z" clip-rule="evenodd" />
+              </svg>
+              <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-7 h-7 hidden">
+                <path fill-rule="evenodd" d="M5.25 4.5A.75.75 0 0 1 6 3.75h3A.75.75 0 0 1 9.75 4.5v15a.75.75 0 0 1-.75.75H6a.75.75 0 0 1-.75-.75v-15zm9 0A.75.75 0 0 1 15 3.75h3A.75.75 0 0 1 18.75 4.5v15a.75.75 0 0 1-.75.75h-3a.75.75 0 0 1-.75-.75v-15z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <button id="nextBtn" class="text-xl hover:scale-110 transition-transform" title="Siguiente">⏭</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FUENTE DE AUDIO -->
+      <audio id="weddingAudio" preload="auto">
+        <source src="audio/cancion.mp3" type="audio/mp3" />
+      </audio>
+
+      <!-- 🗺️ DETALLES DEL EVENTO -->
+      <section id="detalles-evento" class="border-t border-[#d4a373]/40 pt-10 pb-12 fondo-liso">
+        <h2 id="titulo-detalles" class="text-[clamp(28px,8vw,44px)] text-[#754c24] font-['Great_Vibes'] mb-2 opacity-0 translate-y-8 transition-all duration-[900ms] ease-out">
+          Detalles
+        </h2>
+        <p class="uppercase tracking-[0.15em] text-[#5c4b3b] text-sm mb-6">del evento</p>
+
+        <p class="text-[#7c6c5f] font-semibold uppercase text-sm mb-2">Lugar:</p>
+        <img id="imagen-lugar" src="imagenes/lugar.png" alt="Ilustración del lugar" class="mx-auto w-[260px] sm:w-[340px] h-auto opacity-0 translate-y-8 transition-all duration-[900ms] ease-out mb-4">
+        <h3 class="text-[clamp(28px,8vw,38px)] text-[#754c24] leading-tight">Casa Santa Catalina</h3>
+        <p class="text-sm sm:text-base text-[#5c4b3b] mt-1">Km 68 La Asunción, Carretera a Pastores, Jocotenango</p>
+
+        <p class="text-[#7c6c5f] font-semibold uppercase text-sm mt-6">Hora:</p>
+        <p class="text-[#754c24] text-[clamp(18px,4vw,22px)]">3:30 PM</p>
+
+        <div class="flex flex-col items-center gap-3 mt-8">
+          <a href="https://www.google.com/maps/place/Casa+Santa+Catalina/@14.5854024,-90.7460097,910m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85890df2fccd8b99:0x5d285a164bd5353e!8m2!3d14.5854024!4d-90.7460097!16s%2Fg%2F11b5pjtrtw?entry=ttu&g_ep=EgoyMDI1MTAxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="w-[170px] text-center bg-[#754c24] text-white font-['Cormorant_Garamond'] text-base py-2 rounded-xl shadow-md hover:bg-[#8b5a2b] transition-all duration-300">
+            Google Maps
+          </a>
+          <a href="https://www.waze.com/es/live-map/directions/casa-santa-catalina-jocotenango?to=place.w.176488594.1764558259.3453480" target="_blank" class="w-[170px] text-center bg-[#754c24] text-white font-['Cormorant_Garamond'] text-base py-2 rounded-xl shadow-md hover:bg-[#8b5a2b] transition-all duration-300">
+            Waze
+          </a>
+        </div>
+      </section>
+
+      <!-- 📆 AGENDA -->
+      <section id="agenda" class="border-t-0 pt-8 pb-10 mt-0 opacity-0 translate-y-8 transition-all duration-[900ms] ease-out">
+        <!-- Mensaje superior -->
+        <p class="text-[#5c4b3b] text-lg sm:text-xl font-['Cormorant_Garamond'] text-center mb-6 leading-snug">
+          Haz click en el botón<br>para agregar el evento a tu calendario
+        </p>
+
+        <!-- Botón Google Calendar -->
+        <div class="text-center mb-10">
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20Amador%20Brito&dates=20251220T213000Z/20251221T030000Z&details=Celebraci%C3%B3n%20de%20la%20boda%20de%20Gissela%20y%20Fernando&location=Casa%20Santa%20Catalina%2C%20Jocotenango&sf=true&output=xml" target="_blank" class="inline-flex items-center justify-center gap-3 bg-[#d4a373] text-white px-7 py-3 rounded-xl font-['Cormorant_Garamond'] text-lg hover:bg-[#8b5a2b] transition-all shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 9h18M4.5 7.5h15a1.5 1.5 0 011.5 1.5v11.25A1.5 1.5 0 0119.5 21H4.5A1.5 1.5 0 013 19.5V9a1.5 1.5 0 011.5-1.5z" />
+            </svg>
+            Agregar a Google Calendar
+          </a>
+        </div>
+
+        <!-- Título -->
+        <h2 class="text-[clamp(44px,10vw,64px)] text-[#754c24] font-['Great_Vibes'] text-center mb-10">Agenda</h2>
+
+        <!-- Contenedor -->
+        <div class="relative mx-auto w-[92%] max-w-[680px]">
+          <!-- Línea central -->
+          <div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[#d4a373]"></div>
+
+          <!-- Grid -->
+          <div class="grid grid-cols-2 gap-y-14 items-center relative text-center">
+
+            <!-- Fila 1 -->
+            <div class="flex flex-col items-end text-right pr-6 relative">
+              <div class="text-[#754c24] font-['Cormorant_Garamond'] font-semibold text-[1.3rem] leading-tight">Ceremonia</div>
+              <div class="text-[#5c4b3b] font-['Cormorant_Garamond'] text-[1.3rem]">4:00 p.m.</div>
+            </div>
+            <div class="flex justify-start pl-6 relative">
+              <img src="imagenes/anillos.png" class="w-32 h-32 object-contain" alt="Ceremonia">
+            </div>
+            <div class="divider-line top-[13%]"></div>
+
+            <!-- Fila 2 -->
+            <div class="flex justify-end pr-6 relative">
+              <img src="imagenes/brindis.png" class="w-32 h-32 object-contain" alt="Cóctel de Bienvenida">
+            </div>
+            <div class="flex flex-col items-start text-left pl-6 relative">
+              <div class="text-[#754c24] font-['Cormorant_Garamond'] font-semibold text-[1.3rem] leading-tight">Cóctel de Bienvenida</div>
+              <div class="text-[#5c4b3b] font-['Cormorant_Garamond'] text-[1.3rem]">5:15 p.m.</div>
+            </div>
+            <div class="divider-line top-[28%]"></div>
+
+            <!-- Fila 3 -->
+            <div class="flex flex-col items-end text-right pr-6 relative">
+              <div class="text-[#754c24] font-['Cormorant_Garamond'] font-semibold text-[1.3rem] leading-tight">Ingreso de Novios</div>
+              <div class="text-[#5c4b3b] font-['Cormorant_Garamond'] text-[1.3rem]">6:30 p.m.</div>
+            </div>
+            <div class="flex justify-start pl-6 relative">
+              <img src="imagenes/baile.png" class="w-32 h-32 object-contain" alt="Ingreso de Novios">
+            </div>
+            <div class="divider-line top-[43%]"></div>
+
+            <!-- Fila 4 -->
+            <div class="flex justify-end pr-6 relative">
+              <img src="imagenes/copas.png" class="w-32 h-32 object-contain" alt="Brindis">
+            </div>
+            <div class="flex flex-col items-start text-left pl-6 relative">
+              <div class="text-[#754c24] font-['Cormorant_Garamond'] font-semibold text-[1.3rem] leading-tight">Brindis</div>
+              <div class="text-[#5c4b3b] font-['Cormorant_Garamond'] text-[1.3rem]">6:50 p.m.</div>
+            </div>
+            <div class="divider-line top-[58%]"></div>
+
+            <!-- Fila 5 -->
+            <div class="flex flex-col items-end text-right pr-6 relative">
+              <div class="text-[#754c24] font-['Cormorant_Garamond'] font-semibold text-[1.3rem] leading-tight">Corte de Pastel</div>
+              <div class="text-[#5c4b3b] font-['Cormorant_Garamond'] text-[1.3rem]">7:00 p.m.</div>
+            </div>
+            <div class="flex justify-start pl-6 relative">
+              <img src="imagenes/pastel.png" class="w-32 h-32 object-contain" alt="Corte de Pastel">
+            </div>
+            <div class="divider-line top-[73%]"></div>
+
+            <!-- Fila 6 -->
+            <div class="flex justify-end pr-6 relative">
+              <img src="imagenes/cubiertos.png" class="w-32 h-32 object-contain" alt="Cena">
+            </div>
+            <div class="flex flex-col items-start text-left pl-6 relative">
+              <div class="text-[#754c24] font-['Cormorant_Garamond'] font-semibold text-[1.3rem] leading-tight">Cena</div>
+              <div class="text-[#5c4b3b] font-['Cormorant_Garamond'] text-[1.3rem]">7:15 p.m.</div>
+            </div>
+            <div class="divider-line top-[88%]"></div>
+
+            <!-- Fila 7 -->
+            <div class="flex flex-col items-end text-right pr-6 relative">
+              <div class="text-[#754c24] font-['Cormorant_Garamond'] font-semibold text-[1.3rem] leading-tight">Fiesta</div>
+              <div class="text-[#5c4b3b] font-['Cormorant_Garamond'] text-[1.3rem]">8:00 p.m.</div>
+            </div>
+            <div class="flex justify-start pl-6 relative">
+              <img src="imagenes/musica.png" class="w-32 h-32 object-contain" alt="Fiesta">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 👗 VESTIMENTA -->
+      <section class="border-t border-[#d4a373]/40 pt-8 fondo-liso">
+        <h2 class="text-[clamp(44px,10vw,64px)] text-[#754c24] font-['Great_Vibes'] text-center mb-0">Dress Code</h2>
+        <img src="imagenes/vertimenta.png" alt="Vestimenta formal" class="w-60 sm:w-76 mx-auto mt-0">
+        <h2 class="text-3xl sm:text-4xl mb-3">Vestimenta Formal.</h2>
+        <p class="text-lg mb-9 sm:text-xl text-[#754c24] leading-snug">
+          Evitar el color blanco, beige, rojo<br>y tonos similares.
+        </p>
+      </section>
+
+      <!-- 💡 RECOMENDACIONES + 💛 MUESTRA DE CARIÑO -->
+      <section id="recomendaciones" class="pt-9 pb-20 text-center relative">
+        <!-- Marco recomendaciones -->
+        <div class="relative mx-auto max-w-[430px] px-3">
+          <img src="imagenes/recomendaciones.png" alt="Recomendaciones" class="w-[88%] mx-auto object-contain">
+          <!-- Texto dentro del marco -->
+          <div class="absolute inset-0 flex flex-col justify-center items-center px-5 pt-8">
+            <ul class="list-disc text-[#694223] font-['Cormorant_Garamond'] text-[15px] sm:text-[17px] text-left max-w-[78%] leading-snug space-y-2.5">
+              <li>Utiliza zapatos adecuados.</li>
+              <li>Recuerda llevar un abrigo, nuestra<br>boda se realizará al aire libre y en la<br>zona suele hacer frío en la noche.</li>
+              <li>Esta fiesta la disfrutan los adultos, los<br>niños descansan en casa.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Carta -->
+        <div class="mt-20 flex justify-center">
+          <img src="imagenes/carta.png" alt="Carta" class="w-24 sm:w-32 mb-4">
+        </div>
+
+        <!-- Título Muestra de Cariño -->
+        <h2 class="font-['Great_Vibes'] text-[#754c24] text-[clamp(38px,8vw,56px)] mb-4">Muestra de Cariño</h2>
+        <p class="text-[#694223] font-['Cormorant_Garamond'] text-lg sm:text-xl max-w-[600px] mx-auto leading-snug tracking-tight">
+          Agradecemos inmensamente<br>
+          tus muestras de cariño en regalo de sobre<br>
+          o de forma digital a través de nuestra cuenta bancaria.
+        </p>
+
+        <!-- Botón abrir cuentas -->
+        <div class="mt-8">
+          <button id="btnCuenta" class="bg-[#754c24] text-white px-3 py-2 rounded-lg shadow-md hover:bg-[#8b5a2b] transition-all font-['Cormorant_Garamond'] text-base">
+            Click Cuenta Bancaria
+          </button>
+        </div>
+
+        <!-- Modal cuentas -->
+        <div id="modalCuenta" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden">
+          <div class="bg-[#754c24] text-white rounded-2xl shadow-xl p-8 w-[90%] max-w-[420px] text-center relative">
+            <button id="cerrarModal" class="absolute top-3 right-4 text-white text-2xl hover:text-[#d4a373]">&times;</button>
+
+            <p class="font-['Cormorant_Garamond'] text-lg leading-snug mb-2">
+              Andrea Yamileth Mendoza Acevedo
+            </p>
+            <p class="text-base mb-1">Cuenta Monetaria</p>
+            <p class="text-base mb-1">Banco Industrial</p>
+            <p class="text-base mb-3">7120031484</p>
+
+            <hr class="border-[#d4a373]/50 my-4">
+
+            <p class="font-['Cormorant_Garamond'] text-lg leading-snug mb-2">
+              Jaime José Berganza Orellana
+            </p>
+            <p class="text-base mb-1">Cuenta de Ahorro</p>
+            <p class="text-base mb-1">Banco Industrial</p>
+            <p class="text-base">3825273</p>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+      <!-- ✅ CONFIRMA TU ASISTENCIA -->
+      <section id="confirmacion" class="py-24 text-center relative">
+        <div class="relative mx-auto max-w-[680px] px-4">
+          <!-- Marco superior -->
+          <div class="absolute top-6 left-1/2 -translate-x-1/2 w-[80%] sm:w-[78%] z-20 pointer-events-none select-none">
+            <img src="imagenes/marcos-caja.webp" alt="Marco dorado" class="w-full h-auto object-contain">
+          </div>
+
+          <!-- Caja -->
+          <div class="relative bg-[#f3f0eb] border border-[#d4a37325] rounded-2xl shadow-md px-6 sm:px-8 pt-24 pb-10 max-w-[620px] mx-auto text-left -mt-8 z-10">
+            <!-- Sello -->
+            <div class="absolute -top-9 left-1/2 -translate-x-1/2 z-30">
+              <img src="imagenes/sello.webp" alt="Sello" class="w-32 sm:w-36 drop-shadow-md select-none">
+            </div>
+
+            <!-- Título imagen -->
+            <div class="text-center -mt-4 mb-6 relative z-20">
+              <img src="imagenes/asistencia_confirma.webp" alt="Confirma tu asistencia" class="mx-auto w-[180px] sm:w-[220px] object-contain select-none">
+            </div>
+
+            <!-- Nombre -->
+            <input id="nombre_invitacion" type="text" placeholder="SRA. GILDA ACEVEDO" class="w-full mb-5 px-4 py-2 border border-[#bda781] rounded-md text-[#5a3b21] bg-transparent font-['Cormorant_Garamond'] text-sm placeholder-[#5a3b21]/60 focus:outline-none focus:border-[#a4834a]" />
+
+            <!-- Número de invitados -->
+            <label class="block mb-2 text-[#5a3b21]/80 font-['Cormorant_Garamond'] text-sm">Seleccione el número de invitados que asistirán</label>
+            <select id="cantidad_confirmada" class="w-full mb-5 px-4 py-2 border border-[#bda781] rounded-md text-[#5a3b21] bg-transparent font-['Cormorant_Garamond'] text-sm placeholder-[#5a3b21]/60 focus:outline-none focus:border-[#a4834a]">
+              <option value="" disabled selected hidden>NÚMERO DE INVITADOS</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5 o más</option>
+            </select>
+
+            <!-- Mensaje -->
+            <textarea id="mensaje_confirmacion" maxlength="500" placeholder="MENSAJE PARA GISSELA Y FERNANDO" class="w-full h-28 px-4 py-2 border border-[#bda781] rounded-md text-[#5a3b21] bg-transparent font-['Cormorant_Garamond'] text-sm placeholder-[#5a3b21]/60 resize-none focus:outline-none focus:border-[#a4834a]"></textarea>
+            <div class="text-right text-[#5a3b21]/70 text-xs font-['Cormorant_Garamond'] mt-1">
+              <span id="contador">0</span>/500
+            </div>
+
+            <!-- Botones -->
+            <div class="flex justify-center gap-5 mt-3">
+              <button id="noAsistire" class="px-6 py-1 rounded-md bg-[#d9d7d3] text-[#5a3b21]/70 font-['Cormorant_Garamond'] text-base shadow-md hover:brightness-95 transition-all">
+                No podré asistir
+              </button>
+              <button id="asistire" class="px-6 py-1 rounded-md bg-[#754c24] text-white font-['Cormorant_Garamond'] text-base shadow-md hover:bg-[#8b5a2b] transition-all">
+                Asistiré
+              </button>
+            </div>
+
+            <!-- Estado -->
+            <div id="estadoInvitacion" class="mt-6 text-center bg-[#d4a373]/25 text-[#5a3b21] font-['Cormorant_Garamond'] text-sm sm:text-base py-0 rounded-md tracking-wide">
+              ESTA INVITACIÓN ESTÁ PENDIENTE DE CONFIRMAR
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+
+
+      
+    </div>
+  </div>
+
+  <!-- 💫 PIE DE PÁGINA -->
+  <div class="w-screen h-[40px] bg-[#6b4423]"></div>
+
+  <!-- ==================== SCRIPTS (JS AGRUPADO) ==================== -->
+
+  <!-- 🌸 EFECTO DE FLORES -->
+  <script src="js/sakura.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    new Sakura('#petals', {
+      fallSpeed: 1.5,
+      maxSize: 12,
+      minSize: 7,
+      delay: 300,
+      colors: [
+        { 
+          gradientColorStart: 'rgba(220, 20, 60, 0.9)',   // Carmesí intenso
+          gradientColorEnd:   'rgba(178, 34, 34, 0.9)',   // Rojo oscuro vino
+          gradientColorDegree: 120
+        },
+        { 
+          gradientColorStart: 'rgba(255, 99, 71, 0.9)',   // Rojo coral suave
+          gradientColorEnd:   'rgba(255, 69, 58, 0.9)',   // Rojo tomate cálido
+          gradientColorDegree: 90
+        },
+        { 
+          gradientColorStart: 'rgba(255, 160, 122, 0.8)', // Salmón claro
+          gradientColorEnd:   'rgba(220, 20, 60, 0.9)',   // Carmesí
+          gradientColorDegree: 150
+        }
+      ]
+    });
+  });
+</script>
+
+
+  <!-- 🎵 AUDIO (play/pause, progreso, tiempo, disco girando) -->
+  <script>
+    const audio = document.getElementById('weddingAudio');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    const progress = document.getElementById('progress');
+    const albumImage = document.getElementById('albumImage');
+
+    // Duración cuando la metadata está lista
+    audio.addEventListener('loadedmetadata', () => {
+      if (!isNaN(audio.duration)) durationEl.textContent = formatTime(audio.duration);
+    });
+
+    // Progreso
+    audio.addEventListener('timeupdate', () => {
+      if (isNaN(audio.duration)) return;
+      progress.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    // Play/Pause + giro de disco
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        albumImage.classList.add('spin');
+      } else {
+        audio.pause();
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        albumImage.classList.remove('spin');
+      }
+    });
+
+    // Botones extra
+    document.getElementById('prevBtn').addEventListener('click', () => { audio.currentTime = 0; });
+    document.getElementById('nextBtn').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.duration - 2); });
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+  </script>
+
+  <!-- ✨ ANIMACIONES DE APARICIÓN (Agenda y Detalles) -->
+  <script>
+    const agenda = document.getElementById('agenda');
+    const tituloDetalles = document.getElementById('titulo-detalles');
+    const imagenLugar = document.getElementById('imagen-lugar');
+
+    // Agenda: aparece al entrar
+    const observerAgenda = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          agenda.classList.remove('opacity-0', 'translate-y-8');
+          agenda.classList.add('opacity-100', 'translate-y-0');
+        }
+      });
+    }, { threshold: 0.25 });
+    observerAgenda.observe(agenda);
+
+    // Detalles: transiciones que se activan CADA VEZ que entran y se "resetean" al salir
+    function toggleInOut(entry, el) {
+      if (entry.isIntersecting) {
+        el.classList.remove('opacity-0', 'translate-y-8');
+      } else {
+        el.classList.add('opacity-0', 'translate-y-8');
+      }
+    }
+
+    const observerDetalles = new IntersectionObserver((entries) => {
+      entries.forEach(entry => toggleInOut(entry, entry.target));
+    }, { threshold: 0.35 });
+
+    observerDetalles.observe(tituloDetalles);
+    observerDetalles.observe(imagenLugar);
+  </script>
+
+  <!-- 💳 MODAL DE CUENTAS -->
+  <script>
+    const btnCuenta = document.getElementById('btnCuenta');
+    const modal = document.getElementById('modalCuenta');
+    const cerrarModal = document.getElementById('cerrarModal');
+
+    btnCuenta.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+    });
+
+    cerrarModal.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+  </script>
+
+  <!-- ✅ CONFIRMACIÓN DE ASISTENCIA -->
+  <script>
+    const mensaje = document.getElementById('mensaje');
+    const contador = document.getElementById('contador');
+    const estado = document.getElementById('estadoInvitacion');
+    const asistire = document.getElementById('asistire');
+    const noAsistire = document.getElementById('noAsistire');
+
+    // Contador dinámico
+    mensaje.addEventListener('input', () => {
+      contador.textContent = mensaje.value.length;
+    });
+
+    // Cambiar estado visual
+    asistire.addEventListener('click', () => {
+      estado.textContent = '¡GRACIAS! TU ASISTENCIA HA SIDO CONFIRMADA';
+      estado.classList.remove('bg-[#d4a373]/30');
+      estado.classList.add('bg-[#754c24]/90', 'text-white', 'font-semibold');
+    });
+
+    noAsistire.addEventListener('click', () => {
+      estado.textContent = 'LAMENTAMOS QUE NO PUEDAS ASISTIR 💛';
+      estado.classList.remove('bg-[#d4a373]/30');
+      estado.classList.add('bg-[#d3d3d3]', 'text-[#694223]', 'font-semibold');
+    });
+  </script>
+</body>
+
+</html>
